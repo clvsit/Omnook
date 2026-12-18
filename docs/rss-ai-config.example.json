@@ -1,0 +1,19 @@
+{
+  "rssAi": {
+    "enabled": false,
+    "provider": "grok_api",
+    "model": "",
+    "baseUrl": "https://api.x.ai/v1",
+    "apiKeyEnv": "XAI_API_KEY",
+    "httpProxy": null,
+    "timeoutSeconds": 120,
+    "queueTimeoutSeconds": 60,
+    "maxInputChars": 12000,
+    "minInputChars": 80,
+    "maxOutputTokens": 1200,
+    "contextTokens": 32768,
+    "dailyRequestLimit": 50,
+    "maxQueuedJobs": 5,
+    "allowedOrigins": []
+  }
+}

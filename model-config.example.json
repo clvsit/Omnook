@@ -1,0 +1,34 @@
+{
+  "booklight": {
+    "httpProxy": ""
+  },
+  "novels": {
+    "enabled": true,
+    "httpProxy": "",
+    "apiKeyEnv": "XAI_API_KEY"
+  },
+  "models": {
+    "asr": {
+      "name": "small",
+      "path": "C:/models/whisper/small.pt"
+    },
+    "tts": {
+      "path": "C:/models/qwen3tts",
+      "fallback": "Qwen/Qwen3-TTS"
+    },
+    "video_quiz": {
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "",
+      "apiKeyEnv": "VIDEO_QUIZ_API_KEY"
+    },
+    "novel": {
+      "baseUrl": "https://api.x.ai/v1",
+      "model": "grok-4.7",
+      "outlineModel": "grok-4.7",
+      "apiKeyEnv": "XAI_API_KEY",
+      "reasoningEffort": "low",
+      "outlineReasoningEffort": "medium",
+      "maxOutputTokens": 8192
+    }
+  }
+}

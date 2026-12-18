@@ -1,0 +1,133 @@
+@import "tailwindcss" source("../");
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "booklight";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: oklch(97.2% 0.008 78);
+  --color-base-200: oklch(94.7% 0.013 78);
+  --color-base-300: oklch(89.8% 0.017 75);
+  --color-base-content: oklch(27% 0.018 63);
+  --color-primary: oklch(48% 0.092 159);
+  --color-primary-content: oklch(98% 0.005 70);
+  --color-secondary: oklch(61% 0.085 54);
+  --color-secondary-content: oklch(98% 0.005 70);
+  --color-accent: oklch(69% 0.08 77);
+  --color-accent-content: oklch(25% 0.02 63);
+  --color-neutral: oklch(28% 0.018 63);
+  --color-neutral-content: oklch(96% 0.008 75);
+  --color-info: oklch(64% 0.12 230);
+  --color-success: oklch(55% 0.105 155);
+  --color-warning: oklch(75% 0.13 75);
+  --color-error: oklch(57% 0.15 28);
+  --radius-selector: 0.8rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "booknight";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: oklch(22% 0.012 70);
+  --color-base-200: oklch(25% 0.014 70);
+  --color-base-300: oklch(32% 0.016 70);
+  --color-base-content: oklch(89% 0.014 78);
+  --color-primary: oklch(70% 0.092 158);
+  --color-primary-content: oklch(19% 0.02 155);
+  --color-secondary: oklch(68% 0.09 55);
+  --color-secondary-content: oklch(18% 0.01 55);
+  --color-accent: oklch(73% 0.08 75);
+  --color-accent-content: oklch(20% 0.015 65);
+  --color-neutral: oklch(16% 0.01 65);
+  --color-neutral-content: oklch(92% 0.01 75);
+  --color-info: oklch(70% 0.1 230);
+  --color-success: oklch(68% 0.1 155);
+  --color-warning: oklch(78% 0.12 75);
+  --color-error: oklch(68% 0.13 28);
+  --radius-selector: 0.8rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+.booklight-scope {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  color: var(--color-base-content);
+}
+
+.booklight-scope :is(button, a) { -webkit-tap-highlight-color: transparent; }
+
+:where(.booklight-scope) {
+  .font-serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif; }
+
+  .brand-mark {
+    position: relative;
+    display: inline-block;
+    width: 31px;
+    height: 31px;
+    border: 1.5px solid color-mix(in oklab, var(--color-primary) 85%, transparent);
+    border-radius: 9px;
+    transform: rotate(-2deg);
+  }
+  .brand-page, .brand-light { position: absolute; inset: 6px; }
+  .brand-page { border-radius: 2px; background: color-mix(in oklab, var(--color-primary) 18%, transparent); }
+  .brand-light { left: 11px; top: 4px; width: 7px; height: 14px; border-radius: 99px; background: var(--color-primary); transform: rotate(18deg); }
+
+  .h-18 { height: 4.5rem; }
+  .h-15 { height: 3.75rem; }
+  .bg-reading { background: color-mix(in oklab, var(--color-base-100) 92%, var(--color-primary) 4%); }
+  .reader-font-serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif; }
+  .reader-font-sans { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .reader-font-system { font-family: system-ui, sans-serif; }
+  .reading-copy { max-width: var(--reader-page-width, 760px); margin: 0 auto; font-size: var(--reader-font-size, 20px); line-height: var(--reader-line-height, 1.9); }
+  .reading-copy p, .reading-copy li, .reading-copy blockquote, .reading-copy pre { margin: 0.9em 0; }
+  .reader-highlight.highlight-yellow { background: #f6e38b; }
+  .reader-highlight.highlight-green { background: #bfe3c2; }
+  .reader-highlight.highlight-blue { background: #bfd7f0; }
+  .reader-highlight.highlight-pink { background: #f3c5d8; }
+  .highlight-color-button { width: 18px; height: 18px; border-radius: 99px; border: 1px solid rgb(255 255 255 / .4); }
+  .highlight-color-button.highlight-yellow { background: #f6e38b; }
+  .highlight-color-button.highlight-green { background: #bfe3c2; }
+  .highlight-color-button.highlight-blue { background: #bfd7f0; }
+  .highlight-color-button.highlight-pink { background: #f3c5d8; }
+  .book-cover { position: relative; overflow: hidden; border-radius: 1rem; color: white; box-shadow: 0 16px 32px rgb(40 30 10 / .12); }
+  .book-cover-xs { width: 52px; height: 72px; }
+  .book-cover-sm { width: 72px; height: 100px; }
+  .book-cover-md { width: 100%; aspect-ratio: 3 / 4; }
+  .book-cover-lg { width: 230px; aspect-ratio: 3 / 4; }
+  .cover-jade { background: linear-gradient(160deg, #3f7a63, #1d3f34); }
+  .cover-clay { background: linear-gradient(160deg, #b0754b, #6a3b24); }
+  .cover-night { background: linear-gradient(160deg, #3b4a6a, #1b2438); }
+  .cover-sun { background: linear-gradient(160deg, #c9a04a, #8a5a1f); }
+  .book-cover-title { font-family: "Songti SC", serif; font-size: 1.05rem; line-height: 1.3; }
+  .book-card-list { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: center; padding: 12px; border: 1px solid var(--color-base-300); border-radius: 1.4rem; }
+  .markdown-body { overflow-wrap: anywhere; }
+  .markdown-body > :first-child { margin-top: 0; }
+  .markdown-body > :last-child { margin-bottom: 0; }
+  .markdown-body p { margin: .65em 0; }
+  .markdown-body h1, .markdown-body h2, .markdown-body h3,
+  .markdown-body h4, .markdown-body h5, .markdown-body h6 { margin: 1.15em 0 .55em; font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif; font-weight: 650; line-height: 1.45; }
+  .markdown-body h1 { font-size: 1.6em; }
+  .markdown-body h2 { font-size: 1.35em; }
+  .markdown-body h3 { font-size: 1.15em; }
+  .markdown-body ul, .markdown-body ol { margin: .7em 0; padding-left: 1.5em; }
+  .markdown-body ul { list-style: disc; }
+  .markdown-body ol { list-style: decimal; }
+  .markdown-body li { margin: .3em 0; }
+  .markdown-body blockquote { margin: .8em 0; border-left: 3px solid color-mix(in oklab, var(--color-primary) 55%, transparent); padding: .35em 0 .35em 1em; color: color-mix(in oklab, var(--color-base-content) 62%, transparent); }
+  .markdown-body code { border-radius: .35em; background: var(--color-base-200); padding: .12em .35em; font-family: ui-monospace, monospace; font-size: .9em; }
+  .markdown-body pre { margin: .8em 0; overflow-x: auto; border-radius: .8em; background: var(--color-base-200); padding: 1em; }
+  .markdown-body pre code { padding: 0; background: transparent; }
+  .markdown-body a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+}

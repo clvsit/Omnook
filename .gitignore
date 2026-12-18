@@ -1,0 +1,53 @@
+# Node.js dependencies and builds
+node_modules/
+.pnpm-store/
+/dist/
+/dist-ssr/
+/dist-electron/
+*.tsbuildinfo
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local application data and test runs. Keep src/data/ in Git.
+/data/
+/src/assets/audio/*.wav
+/src/assets/audio/*.mp3
+/tmp/
+/server/tmp????????/
+/._recover_booklight/
+
+# Machine-specific settings
+/model-config.json
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local tooling, editors and OS files
+/.impeccable/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

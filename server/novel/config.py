@@ -1,0 +1,62 @@
+"""Novel Studio paths and generation defaults."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from config import DATA_DIR, NOVEL_DIR, PROJECT_ROOT
+
+SERVER_DIR = Path(__file__).resolve().parent.parent
+DOTENV_PATH = SERVER_DIR / ".env"
+
+CHAPTER_STREAM_TIMEOUT_SECONDS = 600
+STRUCTURED_TIMEOUT_SECONDS = 180
+STRUCTURED_WAIT_SECONDS = 25
+STYLE_PROMPT_CHAR_LIMIT = 2000
+PACK_BUDGET_CHARS = 16_000
+PREV_TAIL_CHARS = 800
+CHAR_CARD_CHARS = 200
+HEARTBEAT_SECONDS = 10
+FLUSH_INTERVAL_SECONDS = 2
+FLUSH_EVERY_DELTAS = 40
+CHAPTER_TEMPERATURE = 0.85
+DEFAULT_TARGET_CHARS = 3500
+MAX_CONCURRENT_JOBS = 1
+DEFAULT_LANGUAGE = "zh-CN"
+DEFAULT_MODEL = "grok-4.7"
+DEFAULT_REASONING_EFFORT = "low"
+DEFAULT_OUTLINE_REASONING_EFFORT = "medium"
+
+__all__ = [
+    "CHAPTER_STREAM_TIMEOUT_SECONDS",
+    "CHAPTER_TEMPERATURE",
+    "CHAR_CARD_CHARS",
+    "DATA_DIR",
+    "DEFAULT_LANGUAGE",
+    "DEFAULT_MODEL",
+    "DEFAULT_OUTLINE_REASONING_EFFORT",
+    "DEFAULT_REASONING_EFFORT",
+    "DEFAULT_TARGET_CHARS",
+    "DOTENV_PATH",
+    "FLUSH_EVERY_DELTAS",
+    "FLUSH_INTERVAL_SECONDS",
+    "HEARTBEAT_SECONDS",
+    "MAX_CONCURRENT_JOBS",
+    "NOVEL_DIR",
+    "PACK_BUDGET_CHARS",
+    "PREV_TAIL_CHARS",
+    "PROJECT_ROOT",
+    "SERVER_DIR",
+    "STRUCTURED_TIMEOUT_SECONDS",
+    "STRUCTURED_WAIT_SECONDS",
+    "STYLE_PROMPT_CHAR_LIMIT",
+]
+
+
+def database_path() -> Path:
+    return NOVEL_DIR / "novels.db"
+
+
+def database_url() -> str:
+    db_path = database_path().as_posix()
+    return f"sqlite+aiosqlite:///{db_path}"
